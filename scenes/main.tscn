@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bewdxsbf5yhah" path="res://gfx/convex_hull_bg.jpg" id="1_o5qli"]
 [ext_resource type="Theme" uid="uid://bb6b8aqlj778m" path="res://themes/ui_simple_style.tres" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://cupb0e85bhj3u" path="res://scripts/change_to_ch.gd" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://dq06jkth8qcqo" path="res://scripts/shutdown_program.gd" id="3_sugp2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f5x1"]
@@ -48,10 +49,12 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 50
 
-[node name="begin" type="Button" parent="VBoxContainer" unique_id=1275422254]
+[node name="begin" type="Button" parent="VBoxContainer" unique_id=1275422254 node_paths=PackedStringArray("btn")]
 layout_mode = 2
 theme = ExtResource("2_0wfyh")
 text = "INICIAR "
+script = ExtResource("3_jyhfs")
+btn = NodePath(".")
 
 [node name="end_program" type="Button" parent="VBoxContainer" unique_id=1651523692]
 layout_mode = 2
