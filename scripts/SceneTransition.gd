@@ -41,9 +41,8 @@ func _process(delta: float) -> void:
 	match res_scene:
 		ResourceLoader.THREAD_LOAD_LOADED:
 			packed_scene = ResourceLoader.load_threaded_get(scene_name)
-			load_screen.fade_in()
-			await load_screen.loading_screen_ready
 			get_tree().change_scene_to_packed(packed_scene)
+			scene_finished.emit()
 		ResourceLoader.THREAD_LOAD_INVALID_RESOURCE or ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 			printerr("Error to change to another scene\n")
 			set_process(false)

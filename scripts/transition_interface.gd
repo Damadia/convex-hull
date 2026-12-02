@@ -21,5 +21,5 @@ func on_progress_changed() -> void:
 	print("Reach here 222")
 
 func on_finished_load() -> void:
-	print("Reach here 111")
+	fade_in()
 	

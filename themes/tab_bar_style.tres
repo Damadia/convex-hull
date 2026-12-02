@@ -1,0 +1,45 @@
+[gd_resource type="Theme" format=3 uid="uid://bk0x34gwsn75v"]
+
+[ext_resource type="Texture2D" uid="uid://dbm68hffnroaf" path="res://gfx/pixel-dialog-inventory/misc/thought_label_32x14.png" id="1_5ctc1"]
+[ext_resource type="FontFile" uid="uid://drscawcqvumbu" path="res://fonts/NicemilkDEMO.otf" id="2_kexq2"]
+[ext_resource type="Texture2D" uid="uid://c18ujw6nqj4rh" path="res://gfx/pixel-dialog-inventory/dialog/tooltip_slate_64x22.png" id="2_u8kqe"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8pw4s"]
+texture = ExtResource("1_5ctc1")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rhsp6"]
+load_path = "res://.godot/imported/portrait_frame_slate_28.png-ac3ca4f2ed8015ec5e137f0416347516.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bc00j"]
+texture = SubResource("CompressedTexture2D_rhsp6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_its0k"]
+texture = ExtResource("2_u8kqe")
+region_rect = Rect2(1.008904, 0.97888374, 62.991096, 21.021116)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ctc1"]
+texture = ExtResource("1_5ctc1")
+expand_margin_left = 15.0
+expand_margin_right = 15.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u8kqe"]
+texture = ExtResource("1_5ctc1")
+expand_margin_left = 15.0
+expand_margin_right = 15.0
+modulate_color = Color(1, 1, 1, 0.78431374)
+
+[resource]
+SpinBox/constants/buttons_vertical_separation = 10
+SpinBox/constants/buttons_width = 32
+TabBar/font_sizes/font_size = 12
+TabBar/styles/button_highlight = SubResource("StyleBoxTexture_8pw4s")
+TabBar/styles/tab_selected = SubResource("StyleBoxTexture_bc00j")
+TabContainer/colors/font_selected_color = Color(0.14767176, 0.14767176, 0.14767227, 1)
+TabContainer/colors/font_unselected_color = Color(0.69803923, 0.69803923, 0.69803923, 1)
+TabContainer/constants/side_margin = 20
+TabContainer/constants/tab_separation = 40
+TabContainer/font_sizes/font_size = 32
+TabContainer/fonts/font = ExtResource("2_kexq2")
+TabContainer/styles/panel = SubResource("StyleBoxTexture_its0k")
+TabContainer/styles/tab_selected = SubResource("StyleBoxTexture_5ctc1")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxTexture_u8kqe")

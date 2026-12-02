@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://du0d6wu4bkmdv"]
 
+[ext_resource type="Theme" uid="uid://bk0x34gwsn75v" path="res://themes/tab_bar_style.tres" id="1_bnahh"]
+[ext_resource type="Theme" uid="uid://bb6b8aqlj778m" path="res://themes/ui_simple_style.tres" id="2_3mwti"]
+[ext_resource type="Theme" uid="uid://5crojt2kb5dq" path="res://themes/err_style.tres" id="2_vdptk"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f5x1"]
 bg_color = Color(0.17561546, 0.70572263, 0.97691363, 1)
 
@@ -8,6 +12,163 @@ layer = 0
 
 [node name="Settings_hull" type="CanvasLayer" parent="." unique_id=1444125]
 layer = 5
+
+[node name="TabContainer" type="TabContainer" parent="Settings_hull" unique_id=624517827]
+texture_filter = 1
+custom_minimum_size = Vector2(1000, 900)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = -20.0
+offset_right = 42.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme = ExtResource("1_bnahh")
+current_tab = 0
+
+[node name="Configurar puntos" type="TabBar" parent="Settings_hull/TabContainer" unique_id=881791088]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Conf1" type="Control" parent="Settings_hull/TabContainer/Configurar puntos" unique_id=856782819]
+anchors_preset = 0
+offset_left = 61.0
+offset_top = 142.0
+offset_right = 101.0
+offset_bottom = 182.0
+
+[node name="amount_points" type="Label" parent="Settings_hull/TabContainer/Configurar puntos/Conf1" unique_id=893097995]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 152.0
+offset_bottom = 3.0
+grow_vertical = 2
+text = "Cantidad de puntos"
+metadata/_edit_group_ = true
+
+[node name="SpinBox" type="SpinBox" parent="Settings_hull/TabContainer/Configurar puntos/Conf1" unique_id=608570866]
+layout_mode = 0
+offset_left = 236.0
+offset_right = 322.5
+offset_bottom = 31.0
+min_value = 3.0
+value = 3.0
+alignment = 3
+
+[node name="Conf2" type="Control" parent="Settings_hull/TabContainer/Configurar puntos" unique_id=1022131062]
+anchors_preset = 0
+offset_left = 62.0
+offset_top = 228.0
+offset_right = 102.0
+offset_bottom = 268.0
+
+[node name="color_points" type="Label" parent="Settings_hull/TabContainer/Configurar puntos/Conf2" unique_id=1651427934]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 152.0
+offset_bottom = 3.0
+grow_vertical = 2
+text = "Color de los puntos"
+
+[node name="TextEdit2" type="TextEdit" parent="Settings_hull/TabContainer/Configurar puntos/Conf2" unique_id=66212548]
+custom_minimum_size = Vector2(150, 35)
+layout_mode = 0
+offset_left = 232.0
+offset_top = -3.0
+offset_right = 382.0
+offset_bottom = 32.0
+text = "DSAD"
+
+[node name="sample" type="ColorRect" parent="Settings_hull/TabContainer/Configurar puntos/Conf2" unique_id=771469884]
+layout_mode = 0
+offset_left = 425.0
+offset_top = -1.0
+offset_right = 527.5
+offset_bottom = 30.0
+
+[node name="Conf3" type="Control" parent="Settings_hull/TabContainer/Configurar puntos" unique_id=529923035]
+anchors_preset = 0
+offset_left = 60.0
+offset_top = 309.0
+offset_right = 100.0
+offset_bottom = 349.0
+
+[node name="color_edges" type="Label" parent="Settings_hull/TabContainer/Configurar puntos/Conf3" unique_id=1694004440]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 152.0
+offset_bottom = 3.0
+grow_vertical = 2
+text = "Color de las aristas"
+metadata/_edit_group_ = true
+
+[node name="SpinBox" type="TextEdit" parent="Settings_hull/TabContainer/Configurar puntos/Conf3" unique_id=2068585172]
+layout_mode = 0
+offset_left = 236.0
+offset_right = 338.5
+offset_bottom = 31.0
+text = "AWSD"
+
+[node name="sample" type="ColorRect" parent="Settings_hull/TabContainer/Configurar puntos/Conf3" unique_id=879182235]
+layout_mode = 0
+offset_left = 425.0
+offset_top = -1.0
+offset_right = 527.5
+offset_bottom = 30.0
+
+[node name="Posicionar" type="TabBar" parent="Settings_hull/TabContainer" unique_id=1267948920]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Ejecutar" type="TabBar" parent="Settings_hull/TabContainer" unique_id=1149382650]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="warn_lab" type="Label" parent="Settings_hull/TabContainer/Ejecutar" unique_id=1359315914]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -115.5
+offset_right = 20.0
+offset_bottom = -92.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_vdptk")
+text = "Warning message...!"
+
+[node name="btn_execute" type="Button" parent="Settings_hull/TabContainer/Ejecutar" unique_id=1034116799]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -295.5
+offset_top = 36.0
+offset_right = 295.5
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_3mwti")
+text = "Ejecutar la envoltura convexa"
 
 [node name="UI_info" type="CanvasLayer" parent="." unique_id=1208511532]
 layer = 2
@@ -19,6 +180,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f5x1")
+
+[node name="Convex_hull" type="Node" parent="." unique_id=2135626040]
 
 [node name="Set_points" type="Node" parent="." unique_id=977248449]
 

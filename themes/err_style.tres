@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://5crojt2kb5dq"]
+
+[ext_resource type="FontFile" uid="uid://bd30r5qfctp5b" path="res://fonts/Dangerless Liaisons.otf" id="1_hps88"]
+
+[resource]
+Label/colors/font_color = Color(0.94509804, 0.15294118, 0.101960786, 1)
+Label/colors/font_outline_color = Color(0.97336143, 0.799345, 0.886669, 1)
+Label/constants/outline_size = 12
+Label/font_sizes/font_size = 48
+Label/fonts/font = ExtResource("1_hps88")
