@@ -1,11 +1,12 @@
 [gd_resource type="Theme" format=3 uid="uid://bk0x34gwsn75v"]
 
-[ext_resource type="Texture2D" uid="uid://dbm68hffnroaf" path="res://gfx/pixel-dialog-inventory/misc/thought_label_32x14.png" id="1_5ctc1"]
-[ext_resource type="FontFile" uid="uid://drscawcqvumbu" path="res://fonts/NicemilkDEMO.otf" id="2_kexq2"]
-[ext_resource type="Texture2D" uid="uid://c18ujw6nqj4rh" path="res://gfx/pixel-dialog-inventory/dialog/tooltip_slate_64x22.png" id="2_u8kqe"]
+[ext_resource type="FontFile" uid="uid://bd30r5qfctp5b" path="res://fonts/Dangerless Liaisons.otf" id="1_kexq2"]
+[ext_resource type="Texture2D" uid="uid://di576w8eehbw1" path="res://gfx/ui/Card_common.png" id="2_kexq2"]
+[ext_resource type="FontFile" uid="uid://cmwbprbtl4xcf" path="res://fonts/QuickPencil-Regular.ttf" id="3_mtltj"]
+[ext_resource type="Texture2D" uid="uid://dah8uiba4avh5" path="res://gfx/ui/PanelCardboardSmall.png" id="4_c8oag"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8pw4s"]
-texture = ExtResource("1_5ctc1")
+texture = ExtResource("2_kexq2")
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rhsp6"]
 load_path = "res://.godot/imported/portrait_frame_slate_28.png-ac3ca4f2ed8015ec5e137f0416347516.ctex"
@@ -14,21 +15,95 @@ load_path = "res://.godot/imported/portrait_frame_slate_28.png-ac3ca4f2ed8015ec5
 texture = SubResource("CompressedTexture2D_rhsp6")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_its0k"]
-texture = ExtResource("2_u8kqe")
-region_rect = Rect2(1.008904, 0.97888374, 62.991096, 21.021116)
+texture = ExtResource("4_c8oag")
+region_rect = Rect2(8, 40, 376, 224)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ctc1"]
-texture = ExtResource("1_5ctc1")
+texture = ExtResource("2_kexq2")
+texture_margin_left = 30.0
+texture_margin_top = 60.0
+texture_margin_right = 30.0
+texture_margin_bottom = 40.0
 expand_margin_left = 15.0
 expand_margin_right = 15.0
+region_rect = Rect2(4.534569, 3, 263.2209, 241)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u8kqe"]
-texture = ExtResource("1_5ctc1")
+texture = ExtResource("2_kexq2")
+texture_margin_left = 40.0
+texture_margin_top = 60.0
+texture_margin_right = 30.0
+texture_margin_bottom = 40.0
 expand_margin_left = 15.0
 expand_margin_right = 15.0
+region_rect = Rect2(8, 8, 256, 232)
 modulate_color = Color(1, 1, 1, 0.78431374)
 
+[sub_resource type="DPITexture" id="DPITexture_mtltj"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\"><circle cx=\"4\" cy=\"4\" r=\"1.5\" fill=\"#b2b2b2\" fill-opacity=\".25\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_c8oag"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"8\"><path fill=\"#b2b2b2\" fill-opacity=\".25\" d=\"M6 0v8h2V0zM1 0a1 1 0 0 0-.693 1.705L2.6 3.998.307 6.291A1 1 0 0 0 1.72 7.705l3-3a1 1 0 0 0 0-1.414l-3-3A1 1 0 0 0 1 0z\"/></svg>
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sqwwo"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3wl3x"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7i70"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [resource]
+Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+Label/font_sizes/font_size = 32
+Label/fonts/font = ExtResource("1_kexq2")
+LineEdit/font_sizes/font_size = 32
+LineEdit/fonts/font = ExtResource("1_kexq2")
 SpinBox/constants/buttons_vertical_separation = 10
 SpinBox/constants/buttons_width = 32
 TabBar/font_sizes/font_size = 12
@@ -38,8 +113,32 @@ TabContainer/colors/font_selected_color = Color(0.14767176, 0.14767176, 0.147672
 TabContainer/colors/font_unselected_color = Color(0.69803923, 0.69803923, 0.69803923, 1)
 TabContainer/constants/side_margin = 20
 TabContainer/constants/tab_separation = 40
-TabContainer/font_sizes/font_size = 32
-TabContainer/fonts/font = ExtResource("2_kexq2")
+TabContainer/font_sizes/font_size = 30
+TabContainer/fonts/font = ExtResource("3_mtltj")
 TabContainer/styles/panel = SubResource("StyleBoxTexture_its0k")
 TabContainer/styles/tab_selected = SubResource("StyleBoxTexture_5ctc1")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxTexture_u8kqe")
+TextEdit/colors/background_color = Color(0, 0, 0, 0)
+TextEdit/colors/caret_background_color = Color(0, 0, 0, 1)
+TextEdit/colors/caret_color = Color(0.875, 0.875, 0.875, 1)
+TextEdit/colors/current_line_color = Color(0.25, 0.25, 0.26, 0.8)
+TextEdit/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+TextEdit/colors/font_outline_color = Color(0, 0, 0, 1)
+TextEdit/colors/font_placeholder_color = Color(0.875, 0.875, 0.875, 0.6)
+TextEdit/colors/font_readonly_color = Color(0.875, 0.875, 0.875, 0.5)
+TextEdit/colors/font_selected_color = Color(0, 0, 0, 0)
+TextEdit/colors/search_result_border_color = Color(0.3, 0.3, 0.3, 0.4)
+TextEdit/colors/search_result_color = Color(0.3, 0.3, 0.3, 1)
+TextEdit/colors/selection_color = Color(0.5, 0.5, 0.5, 1)
+TextEdit/colors/word_highlighted_color = Color(0.5, 0.5, 0.5, 0.25)
+TextEdit/constants/caret_width = 1
+TextEdit/constants/line_spacing = 4
+TextEdit/constants/outline_size = 0
+TextEdit/constants/wrap_offset = 10
+TextEdit/font_sizes/font_size = 32
+TextEdit/fonts/font = ExtResource("1_kexq2")
+TextEdit/icons/space = SubResource("DPITexture_mtltj")
+TextEdit/icons/tab = SubResource("DPITexture_c8oag")
+TextEdit/styles/focus = SubResource("StyleBoxFlat_sqwwo")
+TextEdit/styles/normal = SubResource("StyleBoxFlat_3wl3x")
+TextEdit/styles/read_only = SubResource("StyleBoxFlat_v7i70")

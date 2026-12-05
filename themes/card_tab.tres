@@ -1,0 +1,26 @@
+[gd_resource type="Theme" format=3 uid="uid://dlwlphq2xt7ir"]
+
+[ext_resource type="Texture2D" uid="uid://psbmiqpiiy5d" path="res://gfx/PanelNotebook.png" id="1_ak8q3"]
+[ext_resource type="FontFile" uid="uid://cmwbprbtl4xcf" path="res://fonts/QuickPencil-Regular.ttf" id="1_bm515"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tfx8"]
+bg_color = Color(0.07450981, 0.07450981, 0.07450981, 0.15686275)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_44y2y"]
+texture = ExtResource("1_ak8q3")
+
+[resource]
+Label/colors/font_color = Color(0.14767182, 0.14767179, 0.14767179, 1)
+Label/font_sizes/font_size = 48
+Label/fonts/font = ExtResource("1_bm515")
+LineEdit/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+LineEdit/font_sizes/font_size = 44
+LineEdit/fonts/font = ExtResource("1_bm515")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_8tfx8")
+Panel/styles/panel = SubResource("StyleBoxTexture_44y2y")
+SpinBox/colors/down_disabled_icon_modulate = Color(0.14901961, 0.14901961, 0.14901961, 0.5647059)
+SpinBox/colors/down_icon_modulate = Color(0.875, 0.875, 0.875, 1)
+SpinBox/colors/up_icon_modulate = Color(0.08468976, 0.08469, 0.08468983, 1)
+SpinBox/constants/buttons_vertical_separation = 5
+SpinBox/constants/buttons_width = 35
+SpinBox/constants/field_and_buttons_separation = 5
