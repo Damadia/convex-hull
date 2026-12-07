@@ -1,0 +1,28 @@
+[gd_resource type="Theme" format=3 uid="uid://be6ro7usw61e1"]
+
+[ext_resource type="Texture2D" uid="uid://fnocdprddtom" path="res://gfx/ui/arrow_l.png" id="1_o402x"]
+[ext_resource type="Texture2D" uid="uid://8xo2jipeeafx" path="res://gfx/ui/arrow_l_disable.png" id="2_qmwc0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pedfg"]
+texture = ExtResource("2_qmwc0")
+region_rect = Rect2(2, 2, 14, 14)
+modulate_color = Color(0.4817894, 0.48178953, 0.4817894, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qmwc0"]
+texture = ExtResource("1_o402x")
+region_rect = Rect2(2, 2, 14, 14)
+modulate_color = Color(0.7144676, 0.95340604, 0.9931058, 0.48235294)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_shbq6"]
+texture = ExtResource("1_o402x")
+region_rect = Rect2(2, 2, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h36rx"]
+texture = ExtResource("2_qmwc0")
+region_rect = Rect2(2, 2, 14, 14)
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxTexture_pedfg")
+Button/styles/hover = SubResource("StyleBoxTexture_qmwc0")
+Button/styles/normal = SubResource("StyleBoxTexture_shbq6")
+Button/styles/pressed = SubResource("StyleBoxTexture_h36rx")

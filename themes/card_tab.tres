@@ -4,17 +4,19 @@
 [ext_resource type="FontFile" uid="uid://cmwbprbtl4xcf" path="res://fonts/QuickPencil-Regular.ttf" id="1_bm515"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8tfx8"]
-bg_color = Color(0.07450981, 0.07450981, 0.07450981, 0.15686275)
+bg_color = Color(0.07450981, 0.07450981, 0.07450981, 0.3764706)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_44y2y"]
 texture = ExtResource("1_ak8q3")
 
 [resource]
+Button/font_sizes/font_size = 32
+Button/fonts/font = ExtResource("1_bm515")
 Label/colors/font_color = Color(0.14767182, 0.14767179, 0.14767179, 1)
-Label/font_sizes/font_size = 48
+Label/font_sizes/font_size = 40
 Label/fonts/font = ExtResource("1_bm515")
-LineEdit/colors/font_color = Color(0.875, 0.875, 0.875, 1)
-LineEdit/font_sizes/font_size = 44
+LineEdit/colors/font_color = Color(0.96474224, 0.96474224, 0.9647421, 1)
+LineEdit/font_sizes/font_size = 40
 LineEdit/fonts/font = ExtResource("1_bm515")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_8tfx8")
 Panel/styles/panel = SubResource("StyleBoxTexture_44y2y")

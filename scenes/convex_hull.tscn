@@ -1,14 +1,26 @@
 [gd_scene format=3 uid="uid://du0d6wu4bkmdv"]
 
 [ext_resource type="Theme" uid="uid://bk0x34gwsn75v" path="res://themes/tab_bar_style.tres" id="1_bnahh"]
+[ext_resource type="Script" uid="uid://fs5v03aw6xlj" path="res://scripts/conf_plane_manager.gd" id="1_nft1n"]
 [ext_resource type="Theme" uid="uid://bb6b8aqlj778m" path="res://themes/ui_simple_style.tres" id="2_3mwti"]
+[ext_resource type="Script" uid="uid://cdr65y7macmwp" path="res://scripts/change_color_rc.gd" id="2_dicel"]
+[ext_resource type="Theme" uid="uid://dlwlphq2xt7ir" path="res://themes/card_tab.tres" id="2_pedfg"]
 [ext_resource type="Theme" uid="uid://5crojt2kb5dq" path="res://themes/err_style.tres" id="2_vdptk"]
+[ext_resource type="Script" uid="uid://bhvwjcstwv7ne" path="res://scripts/place_cards.gd" id="4_oe5ye"]
+[ext_resource type="Theme" uid="uid://be6ro7usw61e1" path="res://themes/pos_tab.tres" id="5_oe5ye"]
+[ext_resource type="Script" uid="uid://dsa2y00lblt6k" path="res://scripts/quick_hull.gd" id="9_yxccq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f5x1"]
-bg_color = Color(0.17561546, 0.70572263, 0.97691363, 1)
+bg_color = Color(0.5968098, 0.8402307, 0.9968737, 1)
 
-[node name="Plane2D" type="CanvasLayer" unique_id=1350334366]
+[node name="Plane2D" type="CanvasLayer" unique_id=1350334366 node_paths=PackedStringArray("amount_points", "tab2_parent", "t_container", "convex_hull", "cards_container")]
 layer = 0
+script = ExtResource("1_nft1n")
+amount_points = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf1/SpinBox")
+tab2_parent = NodePath("Settings_hull/TabContainer/Posicionar")
+t_container = NodePath("Settings_hull/TabContainer")
+convex_hull = NodePath("Convex_hull")
+cards_container = NodePath("Settings_hull/TabContainer/Posicionar/Cards_container")
 
 [node name="Settings_hull" type="CanvasLayer" parent="." unique_id=1444125]
 layer = 5
@@ -28,7 +40,6 @@ offset_bottom = 450.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
-theme = ExtResource("1_bnahh")
 current_tab = 0
 
 [node name="Configurar puntos" type="TabBar" parent="Settings_hull/TabContainer" unique_id=881791088]
@@ -44,25 +55,26 @@ offset_right = 97.0
 offset_bottom = 216.0
 
 [node name="amount_points" type="Label" parent="Settings_hull/TabContainer/Configurar puntos/Conf1" unique_id=893097995]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 152.0
-offset_bottom = 3.0
+offset_top = -159.0
+offset_right = 381.0
+offset_bottom = 59.0
 grow_vertical = 2
 theme = ExtResource("1_bnahh")
-text = "Cantidad de puntos (el 
+text = "Cantidad de puntos (el  
 poligono mínimo se
 forma con 3 puntos)"
 metadata/_edit_group_ = true
 
 [node name="SpinBox" type="SpinBox" parent="Settings_hull/TabContainer/Configurar puntos/Conf1" unique_id=608570866]
 layout_mode = 0
-offset_left = 257.0
-offset_top = -10.0
-offset_right = 417.0
-offset_bottom = 40.0
+offset_left = 404.0
+offset_top = -127.0
+offset_right = 684.0
+offset_bottom = 45.0
 min_value = 3.0
 value = 3.0
 alignment = 3
@@ -79,29 +91,33 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 152.0
-offset_bottom = 3.0
+offset_left = 5.0
+offset_top = -83.0
+offset_right = 366.0
+offset_bottom = 106.0
+grow_vertical = 2
 theme = ExtResource("1_bnahh")
 text = "Color de los puntos 
 (escribir en código hex)"
 
-[node name="TextEdit2" type="LineEdit" parent="Settings_hull/TabContainer/Configurar puntos/Conf2" unique_id=1258553100]
+[node name="LineEdit" type="LineEdit" parent="Settings_hull/TabContainer/Configurar puntos/Conf2" unique_id=1258553100 node_paths=PackedStringArray("sample")]
 custom_minimum_size = Vector2(150, 35)
 layout_mode = 0
-offset_left = 264.0
-offset_top = 13.0
-offset_right = 414.0
-offset_bottom = 63.0
+offset_left = 388.0
+offset_top = -58.0
+offset_right = 734.0
+offset_bottom = 109.0
 theme = ExtResource("1_bnahh")
-placeholder_text = "(ej. #242424)"
+placeholder_text = "(ej: 242424)"
+script = ExtResource("2_dicel")
+sample = NodePath("../sample")
 
 [node name="sample" type="ColorRect" parent="Settings_hull/TabContainer/Configurar puntos/Conf2" unique_id=771469884]
 layout_mode = 0
-offset_left = 483.0
-offset_top = 22.0
-offset_right = 585.5
-offset_bottom = 53.0
+offset_left = 763.0
+offset_top = -22.0
+offset_right = 853.0
+offset_bottom = 68.0
 
 [node name="Conf3" type="Control" parent="Settings_hull/TabContainer/Configurar puntos" unique_id=529923035]
 anchors_preset = 0
@@ -111,40 +127,84 @@ offset_right = 96.0
 offset_bottom = 533.0
 
 [node name="color_edges" type="Label" parent="Settings_hull/TabContainer/Configurar puntos/Conf3" unique_id=1694004440]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 152.0
-offset_bottom = 3.0
+offset_left = 12.0
+offset_top = -59.0
+offset_right = 362.0
+offset_bottom = 121.0
 grow_vertical = 2
 theme = ExtResource("1_bnahh")
 text = "Color de las aristas 
 (escribir en código hex)"
 metadata/_edit_group_ = true
 
-[node name="TextEdit" type="LineEdit" parent="Settings_hull/TabContainer/Configurar puntos/Conf3" unique_id=31609865]
+[node name="LineEdit2" type="LineEdit" parent="Settings_hull/TabContainer/Configurar puntos/Conf3" unique_id=31609865 node_paths=PackedStringArray("sample")]
 layout_mode = 0
-offset_left = 268.0
-offset_top = -16.0
-offset_right = 418.5
-offset_bottom = 34.0
+offset_left = 391.0
+offset_top = -37.0
+offset_right = 725.0
+offset_bottom = 128.625
 scale = Vector2(1, 0.96)
 theme = ExtResource("1_bnahh")
-placeholder_text = "(ej. #242424)"
+placeholder_text = "(ej: 242424)"
+script = ExtResource("2_dicel")
+sample = NodePath("../sample")
 
 [node name="sample" type="ColorRect" parent="Settings_hull/TabContainer/Configurar puntos/Conf3" unique_id=879182235]
 layout_mode = 0
-offset_left = 481.0
-offset_top = -10.0
-offset_right = 583.5
-offset_bottom = 21.0
+offset_left = 761.0
+offset_top = 1.0
+offset_right = 851.0
+offset_bottom = 91.0
 scale = Vector2(1, 0.96)
 
-[node name="Posicionar" type="TabBar" parent="Settings_hull/TabContainer" unique_id=1267948920]
+[node name="Posicionar" type="TabBar" parent="Settings_hull/TabContainer" unique_id=1267948920 node_paths=PackedStringArray("lb", "rb", "cards_cont")]
 visible = false
 layout_mode = 2
+theme = ExtResource("2_pedfg")
+script = ExtResource("4_oe5ye")
+lb = NodePath("left")
+rb = NodePath("right")
+cards_cont = NodePath("Cards_container")
 metadata/_tab_index = 1
+
+[node name="Cards_container" type="Control" parent="Settings_hull/TabContainer/Posicionar" unique_id=1414051962]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("2_pedfg")
+
+[node name="left" type="Button" parent="Settings_hull/TabContainer/Posicionar" unique_id=745350427]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 62.0
+offset_top = -34.0
+offset_right = 134.0
+offset_bottom = 38.0
+grow_vertical = 2
+theme = ExtResource("5_oe5ye")
+
+[node name="right" type="Button" parent="Settings_hull/TabContainer/Posicionar" unique_id=845626006]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = -36.0
+offset_right = -50.0
+offset_bottom = 36.0
+grow_horizontal = 0
+grow_vertical = 2
+rotation = 3.1415927
+pivot_offset = Vector2(36, 36)
+theme = ExtResource("5_oe5ye")
 
 [node name="Ejecutar" type="TabBar" parent="Settings_hull/TabContainer" unique_id=1149382650]
 visible = false
@@ -191,18 +251,28 @@ layer = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -7.0
-offset_top = 51.0
-offset_right = -7.0
-offset_bottom = 51.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8f5x1")
 
+[node name="xaxis" type="Line2D" parent="BG" unique_id=1500297731]
+position = Vector2(2, 533)
+points = PackedVector2Array(0, 0.5, 1920, 0.5)
+width = 5.0
+default_color = Color(0.6666667, 0.09411765, 0.12941177, 0.7411765)
+
+[node name="yaxis" type="Line2D" parent="BG" unique_id=103985566]
+points = PackedVector2Array(960, 0, 960, 1080)
+width = 5.0
+default_color = Color(0.6666667, 0.09411765, 0.12941177, 0.7411765)
+
 [node name="Convex_hull" type="Node" parent="." unique_id=2135626040]
+script = ExtResource("9_yxccq")
 
-[node name="Set_points" type="Node" parent="." unique_id=977248449]
+[node name="Set_points" type="Node" parent="Convex_hull" unique_id=977248449]
 
-[node name="Marker2D" type="Marker2D" parent="Set_points" unique_id=2003793864]
-position = Vector2(353, 249)
-gizmo_extents = 185.4
+[node name="Control" type="Control" parent="." unique_id=101556446]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

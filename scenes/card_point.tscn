@@ -19,7 +19,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -160.0
 offset_top = -319.5
-offset_right = 160.0
+offset_right = 120.0
 offset_bottom = 319.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -52,9 +52,9 @@ text = "Coordenadas:"
 
 [node name="X" type="Control" parent="bg_card" unique_id=798581664]
 anchors_preset = 0
-offset_left = 42.0
+offset_left = 34.0
 offset_top = 222.5
-offset_right = 82.0
+offset_right = 74.0
 offset_bottom = 262.5
 
 [node name="pos" type="Label" parent="bg_card/X" unique_id=1438968568]
@@ -65,7 +65,7 @@ offset_right = 47.0
 offset_bottom = 123.0
 text = "X:"
 
-[node name="SpinBox" type="SpinBox" parent="bg_card/X" unique_id=1918678018]
+[node name="SpinBox" type="LineEdit" parent="bg_card/X" unique_id=543215237]
 layout_mode = 0
 offset_left = 61.0
 offset_top = 80.0
@@ -74,9 +74,9 @@ offset_bottom = 123.0
 
 [node name="Y" type="Control" parent="bg_card" unique_id=1385123256]
 anchors_preset = 0
-offset_left = 40.0
+offset_left = 32.0
 offset_top = 309.5
-offset_right = 80.0
+offset_right = 72.0
 offset_bottom = 349.5
 
 [node name="pos" type="Label" parent="bg_card/Y" unique_id=1295735741]
@@ -87,9 +87,18 @@ offset_right = 47.0
 offset_bottom = 123.0
 text = "Y:"
 
-[node name="SpinBox" type="SpinBox" parent="bg_card/Y" unique_id=371844156]
+[node name="SpinBox" type="LineEdit" parent="bg_card/Y" unique_id=400603975]
 layout_mode = 0
 offset_left = 61.0
 offset_top = 80.0
 offset_right = 233.0
 offset_bottom = 123.0
+
+[node name="Button" type="Button" parent="bg_card" unique_id=1752466843]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 478.5
+offset_right = 184.0
+offset_bottom = 512.5
+theme = ExtResource("1_mlmkh")
+text = "Dibujar"

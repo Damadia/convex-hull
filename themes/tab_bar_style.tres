@@ -2,8 +2,54 @@
 
 [ext_resource type="FontFile" uid="uid://bd30r5qfctp5b" path="res://fonts/Dangerless Liaisons.otf" id="1_kexq2"]
 [ext_resource type="Texture2D" uid="uid://di576w8eehbw1" path="res://gfx/ui/Card_common.png" id="2_kexq2"]
+[ext_resource type="Texture2D" uid="uid://cb3hwovpgkfp3" path="res://gfx/ui/StickyNote_yellow.png" id="2_mtltj"]
+[ext_resource type="Texture2D" uid="uid://dxfaxulasoc1p" path="res://gfx/ui/PanelNotebook.png" id="3_c8oag"]
 [ext_resource type="FontFile" uid="uid://cmwbprbtl4xcf" path="res://fonts/QuickPencil-Regular.ttf" id="3_mtltj"]
 [ext_resource type="Texture2D" uid="uid://dah8uiba4avh5" path="res://gfx/ui/PanelCardboardSmall.png" id="4_c8oag"]
+[ext_resource type="Texture2D" uid="uid://dwsfhr87ygby2" path="res://gfx/ui/arrow_d.png" id="5_vodl7"]
+[ext_resource type="Texture2D" uid="uid://pfsegoym3wny" path="res://gfx/ui/arrow_d_disable.png" id="6_0d0pl"]
+[ext_resource type="Texture2D" uid="uid://chmcb44gh8dh5" path="res://gfx/ui/arrow_u.png" id="7_t0uq2"]
+[ext_resource type="Texture2D" uid="uid://1lwe2smyg1w1" path="res://gfx/ui/arrow_u_disable.png" id="8_mvvdr"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6gv14"]
+texture = ExtResource("2_mtltj")
+texture_margin_left = 50.0
+texture_margin_top = 40.0
+texture_margin_right = 50.0
+texture_margin_bottom = 40.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bm515"]
+texture = ExtResource("3_c8oag")
+texture_margin_left = 100.0
+texture_margin_top = 50.0
+texture_margin_right = 20.0
+texture_margin_bottom = 50.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nft1n"]
+texture = ExtResource("5_vodl7")
+region_rect = Rect2(2, 0, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7xrsx"]
+texture = ExtResource("6_0d0pl")
+region_rect = Rect2(2, 0, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oe5ye"]
+texture = ExtResource("5_vodl7")
+region_rect = Rect2(2, 0, 14, 14)
+modulate_color = Color(1, 1, 1, 0.7529412)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dicel"]
+texture = ExtResource("7_t0uq2")
+region_rect = Rect2(0, 2, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pedfg"]
+texture = ExtResource("8_mvvdr")
+region_rect = Rect2(0, 2, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yxccq"]
+texture = ExtResource("7_t0uq2")
+region_rect = Rect2(0, 2, 14, 14)
+modulate_color = Color(1, 1, 1, 0.7529412)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8pw4s"]
 texture = ExtResource("2_kexq2")
@@ -17,6 +63,17 @@ texture = SubResource("CompressedTexture2D_rhsp6")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_its0k"]
 texture = ExtResource("4_c8oag")
 region_rect = Rect2(8, 40, 376, 224)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vdptk"]
+texture = ExtResource("2_kexq2")
+texture_margin_left = 30.0
+texture_margin_top = 60.0
+texture_margin_right = 30.0
+texture_margin_bottom = 40.0
+expand_margin_left = 15.0
+expand_margin_right = 15.0
+region_rect = Rect2(4.535, 3, 263.221, 240)
+modulate_color = Color(0.7491199, 0.8343233, 0.9897025, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ctc1"]
 texture = ExtResource("2_kexq2")
@@ -102,20 +159,40 @@ Label/constants/shadow_offset_x = 2
 Label/constants/shadow_offset_y = 2
 Label/font_sizes/font_size = 32
 Label/fonts/font = ExtResource("1_kexq2")
-LineEdit/font_sizes/font_size = 32
-LineEdit/fonts/font = ExtResource("1_kexq2")
-SpinBox/constants/buttons_vertical_separation = 10
-SpinBox/constants/buttons_width = 32
+Label/styles/normal = SubResource("StyleBoxTexture_6gv14")
+LineEdit/colors/font_color = Color(0.30692226, 0.3069229, 0.30692244, 1)
+LineEdit/colors/font_placeholder_color = Color(0.27450982, 0.27450982, 0.27450982, 0.2509804)
+LineEdit/font_sizes/font_size = 48
+LineEdit/fonts/font = ExtResource("3_mtltj")
+LineEdit/styles/normal = SubResource("StyleBoxTexture_bm515")
+SpinBox/colors/down_disabled_icon_modulate = Color(0.8745098, 0.8745098, 0.8745098, 0)
+SpinBox/colors/down_hover_icon_modulate = Color(0.9490196, 0.9490196, 0.9490196, 0)
+SpinBox/colors/down_icon_modulate = Color(0.8745098, 0.8745098, 0.8745098, 0)
+SpinBox/colors/down_pressed_icon_modulate = Color(0.9490196, 0.9490196, 0.9490196, 0)
+SpinBox/colors/up_disabled_icon_modulate = Color(0.8745098, 0.8745098, 0.8745098, 0)
+SpinBox/colors/up_hover_icon_modulate = Color(0.9490196, 0.9490196, 0.9490196, 0)
+SpinBox/colors/up_icon_modulate = Color(0.42352942, 1, 0.7529412, 0)
+SpinBox/colors/up_pressed_icon_modulate = Color(0.95686275, 0.9529412, 0.88235295, 0)
+SpinBox/constants/buttons_vertical_separation = 32
+SpinBox/constants/buttons_width = 64
+SpinBox/styles/down_background = SubResource("StyleBoxTexture_nft1n")
+SpinBox/styles/down_background_disabled = SubResource("StyleBoxTexture_7xrsx")
+SpinBox/styles/down_background_hovered = SubResource("StyleBoxTexture_oe5ye")
+SpinBox/styles/up_background = SubResource("StyleBoxTexture_dicel")
+SpinBox/styles/up_background_disabled = SubResource("StyleBoxTexture_pedfg")
+SpinBox/styles/up_background_hovered = SubResource("StyleBoxTexture_yxccq")
 TabBar/font_sizes/font_size = 12
 TabBar/styles/button_highlight = SubResource("StyleBoxTexture_8pw4s")
 TabBar/styles/tab_selected = SubResource("StyleBoxTexture_bc00j")
+TabContainer/colors/font_hovered_color = Color(0.0013982404, 0.088872455, 0.15033996, 1)
 TabContainer/colors/font_selected_color = Color(0.14767176, 0.14767176, 0.14767227, 1)
 TabContainer/colors/font_unselected_color = Color(0.69803923, 0.69803923, 0.69803923, 1)
 TabContainer/constants/side_margin = 20
 TabContainer/constants/tab_separation = 40
-TabContainer/font_sizes/font_size = 30
+TabContainer/font_sizes/font_size = 32
 TabContainer/fonts/font = ExtResource("3_mtltj")
 TabContainer/styles/panel = SubResource("StyleBoxTexture_its0k")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxTexture_vdptk")
 TabContainer/styles/tab_selected = SubResource("StyleBoxTexture_5ctc1")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxTexture_u8kqe")
 TextEdit/colors/background_color = Color(0, 0, 0, 0)
