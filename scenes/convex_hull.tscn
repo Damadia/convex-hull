@@ -13,7 +13,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f5x1"]
 bg_color = Color(0.5968098, 0.8402307, 0.9968737, 1)
 
-[node name="Plane2D" type="CanvasLayer" unique_id=1350334366 node_paths=PackedStringArray("amount_points", "tab2_parent", "t_container", "convex_hull", "cards_container")]
+[node name="Plane2D" type="CanvasLayer" unique_id=1350334366 node_paths=PackedStringArray("amount_points", "tab2_parent", "t_container", "convex_hull", "cards_container", "points_colors", "edges_colors", "line_e1", "line_e2")]
 layer = 0
 script = ExtResource("1_nft1n")
 amount_points = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf1/SpinBox")
@@ -21,6 +21,10 @@ tab2_parent = NodePath("Settings_hull/TabContainer/Posicionar")
 t_container = NodePath("Settings_hull/TabContainer")
 convex_hull = NodePath("Convex_hull")
 cards_container = NodePath("Settings_hull/TabContainer/Posicionar/Cards_container")
+points_colors = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf2/sample")
+edges_colors = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf3/sample")
+line_e1 = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf2/LineEdit")
+line_e2 = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf3/LineEdit2")
 
 [node name="Settings_hull" type="CanvasLayer" parent="." unique_id=1444125]
 layer = 5
@@ -247,6 +251,10 @@ text = "Ejecutar la envoltura convexa"
 [node name="UI_info" type="CanvasLayer" parent="." unique_id=1208511532]
 layer = 2
 
+[node name="Button" type="Button" parent="UI_info" unique_id=12334846]
+offset_right = 8.0
+offset_bottom = 8.0
+
 [node name="BG" type="Panel" parent="." unique_id=1067847474]
 anchors_preset = 15
 anchor_right = 1.0
@@ -266,10 +274,14 @@ points = PackedVector2Array(960, 0, 960, 1080)
 width = 5.0
 default_color = Color(0.6666667, 0.09411765, 0.12941177, 0.7411765)
 
-[node name="Convex_hull" type="Node" parent="." unique_id=2135626040]
+[node name="Convex_hull" type="Control" parent="." unique_id=812116605 node_paths=PackedStringArray("set_points")]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("9_yxccq")
+set_points = NodePath("Set_points")
 
-[node name="Set_points" type="Node" parent="Convex_hull" unique_id=977248449]
+[node name="Set_points" type="Control" parent="Convex_hull" unique_id=802239051]
+anchors_preset = 0
 
 [node name="Control" type="Control" parent="." unique_id=101556446]
 layout_mode = 3

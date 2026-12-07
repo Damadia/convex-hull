@@ -4,8 +4,14 @@ extends CanvasLayer
 @export var tab2_parent : TabBar
 @export var t_container : TabContainer
 
-@export var convex_hull : Node
+@export var convex_hull : Control
 @export var cards_container : Control
+
+@export var points_colors : ColorRect
+@export var edges_colors : ColorRect
+
+@export var line_e1 : LineEdit
+@export var line_e2 : LineEdit
 
 func _ready() -> void:
 	tab2_parent.amount_points_sp = amount_points
@@ -15,6 +21,12 @@ func _ready() -> void:
 	
 	tab2_parent.convex_hull = convex_hull
 	convex_hull.cards_container = cards_container
+	
+	convex_hull.col_points = points_colors
+	convex_hull.col_edges = edges_colors
+	
+	convex_hull.le1 = line_e1
+	convex_hull.le2 = line_e2
 	
 func _process(delta: float) -> void:
 	pass
