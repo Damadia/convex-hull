@@ -13,6 +13,8 @@ extends CanvasLayer
 @export var line_e1 : LineEdit
 @export var line_e2 : LineEdit
 
+@export var exe_btn : Button
+
 func _ready() -> void:
 	tab2_parent.amount_points_sp = amount_points
 	tab2_parent.tab_parent = t_container
@@ -27,6 +29,9 @@ func _ready() -> void:
 	
 	convex_hull.le1 = line_e1
 	convex_hull.le2 = line_e2
+	
+	exe_btn.cx_hull = convex_hull
+	exe_btn.father = t_container
 	
 func _process(delta: float) -> void:
 	pass

@@ -8,12 +8,21 @@
 [ext_resource type="Theme" uid="uid://5crojt2kb5dq" path="res://themes/err_style.tres" id="2_vdptk"]
 [ext_resource type="Script" uid="uid://bhvwjcstwv7ne" path="res://scripts/place_cards.gd" id="4_oe5ye"]
 [ext_resource type="Theme" uid="uid://be6ro7usw61e1" path="res://themes/pos_tab.tres" id="5_oe5ye"]
+[ext_resource type="Script" uid="uid://bq5e2pq64rswj" path="res://scripts/execute_behavior.gd" id="9_runif"]
 [ext_resource type="Script" uid="uid://dsa2y00lblt6k" path="res://scripts/quick_hull.gd" id="9_yxccq"]
+[ext_resource type="Texture2D" uid="uid://dxfaxulasoc1p" path="res://gfx/ui/PanelNotebook.png" id="10_lb7ol"]
+[ext_resource type="Script" uid="uid://duyvf2426pxj3" path="res://scenes/exit.gd" id="10_sss6t"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lb7ol"]
+texture = ExtResource("10_lb7ol")
+texture_margin_left = 90.0
+texture_margin_top = 30.0
+texture_margin_right = 50.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8f5x1"]
 bg_color = Color(0.5968098, 0.8402307, 0.9968737, 1)
 
-[node name="Plane2D" type="CanvasLayer" unique_id=1350334366 node_paths=PackedStringArray("amount_points", "tab2_parent", "t_container", "convex_hull", "cards_container", "points_colors", "edges_colors", "line_e1", "line_e2")]
+[node name="Plane2D" type="CanvasLayer" unique_id=1350334366 node_paths=PackedStringArray("amount_points", "tab2_parent", "t_container", "convex_hull", "cards_container", "points_colors", "edges_colors", "line_e1", "line_e2", "exe_btn")]
 layer = 0
 script = ExtResource("1_nft1n")
 amount_points = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf1/SpinBox")
@@ -25,6 +34,7 @@ points_colors = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf2/sam
 edges_colors = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf3/sample")
 line_e1 = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf2/LineEdit")
 line_e2 = NodePath("Settings_hull/TabContainer/Configurar puntos/Conf3/LineEdit2")
+exe_btn = NodePath("Settings_hull/TabContainer/Ejecutar/btn_execute")
 
 [node name="Settings_hull" type="CanvasLayer" parent="." unique_id=1444125]
 layer = 5
@@ -247,13 +257,37 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_3mwti")
 text = "Ejecutar la envoltura convexa"
+script = ExtResource("9_runif")
 
 [node name="UI_info" type="CanvasLayer" parent="." unique_id=1208511532]
 layer = 2
 
 [node name="Button" type="Button" parent="UI_info" unique_id=12334846]
-offset_right = 8.0
-offset_bottom = 8.0
+texture_filter = 1
+offset_left = 58.0
+offset_top = 137.0
+offset_right = 90.0
+offset_bottom = 169.0
+theme = ExtResource("5_oe5ye")
+script = ExtResource("10_sss6t")
+
+[node name="exit" type="Label" parent="UI_info/Button" unique_id=2081802443]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 35.0
+offset_right = 47.0
+offset_bottom = 68.0
+theme = ExtResource("2_pedfg")
+text = "Salir"
+
+[node name="Label" type="Label" parent="UI_info" unique_id=2103931905]
+modulate = Color(1, 1, 1, 0)
+offset_right = 452.0
+offset_bottom = 67.0
+theme = ExtResource("1_bnahh")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxTexture_lb7ol")
+text = "Pulsa la tecla \"esc\" para resetear el programa."
 
 [node name="BG" type="Panel" parent="." unique_id=1067847474]
 anchors_preset = 15
@@ -274,14 +308,20 @@ points = PackedVector2Array(960, 0, 960, 1080)
 width = 5.0
 default_color = Color(0.6666667, 0.09411765, 0.12941177, 0.7411765)
 
-[node name="Convex_hull" type="Control" parent="." unique_id=812116605 node_paths=PackedStringArray("set_points")]
+[node name="Convex_hull" type="Control" parent="." unique_id=812116605 node_paths=PackedStringArray("set_points", "set_lines")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("9_yxccq")
 set_points = NodePath("Set_points")
+set_lines = NodePath("Set_lines")
 
 [node name="Set_points" type="Control" parent="Convex_hull" unique_id=802239051]
 anchors_preset = 0
+
+[node name="Set_lines" type="Control" parent="Convex_hull" unique_id=849174470]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Control" type="Control" parent="." unique_id=101556446]
 layout_mode = 3

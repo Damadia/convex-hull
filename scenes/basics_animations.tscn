@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cv327bhmfmqkf"]
+
+[ext_resource type="Script" uid="uid://q5wp1jd1kj0p" path="res://scripts/TwenAnimations.gd" id="1_gne18"]
+
+[node name="Node" type="Node" unique_id=1667781825]
+script = ExtResource("1_gne18")

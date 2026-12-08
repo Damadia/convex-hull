@@ -95,6 +95,7 @@ offset_right = 233.0
 offset_bottom = 123.0
 
 [node name="Button" type="Button" parent="bg_card" unique_id=1752466843]
+visible = false
 layout_mode = 0
 offset_left = 98.0
 offset_top = 478.5

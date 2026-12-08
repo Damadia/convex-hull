@@ -23,18 +23,13 @@ signal target_acquired
 			target_acquired.emit()
 
 @export var set_points : Node 
-
+@export var set_lines : Control
 
 func _ready() -> void:
 	await target_acquired
 	cards_container.child_order_changed.connect(update_points)
 	new_points()
-	for c in cards_container.get_children():
-		c as Control
-		var lx : LineEdit = c.get_node("bg_card/X/SpinBox")
-		var ly : LineEdit = c.get_node("bg_card/Y/SpinBox")
-		lx.focus_exited.connect(update_points)
-		ly.focus_exited.connect(update_points)
+	refresh_connections()
 	await target_acquired
 	await target_acquired
 		
@@ -48,8 +43,16 @@ func ch_col_edge():
 
 func _process(delta: float) -> void:
 	pass
-	
+
+func refresh_connections():
+	for c in cards_container.get_children():
+		c as Control
+		var lx : LineEdit = c.get_node("bg_card/X/SpinBox")
+		var ly : LineEdit = c.get_node("bg_card/Y/SpinBox")
+		lx.focus_exited.connect(update_points)
+		ly.focus_exited.connect(update_points)
 func update_points() ->void:
+	refresh_connections()		
 	if cards_container.get_child_count() >= set_S.size():
 		new_points()
 	else:
@@ -94,7 +97,65 @@ func draw_points(clr : Color) -> void:
 		dot.color = clr
 		dot.position = p
 		set_points.add_child(dot)
-	print(set_points.get_children())
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_UP:
+			var a = quick_hull()
+			close_polygon(a)
+
+func close_polygon(edges : Array[Vector2] = set_S) -> void:
+	var pb : Vector2
+	var pa : Vector2
+	for i in range(1, edges.size()):
+		pb = edges[i-1]
+		pa = edges[i]
+		var line := Line2D.new()
+		line.width = 3.0
+		line.default_color = col_edges.color
+		line.joint_mode = Line2D.LINE_JOINT_SHARP
+		line.top_level = true
+		line.global_position = Vector2.ZERO
+		line.points = PackedVector2Array([pb, pa])
+		set_lines.add_child(line)
+	var line := Line2D.new()
+	line.width = 3.0
+	line.default_color = col_edges.color
+	line.joint_mode = Line2D.LINE_JOINT_SHARP
+	line.top_level = true
+	line.global_position = Vector2.ZERO
+	line.points = PackedVector2Array([edges[edges.size()-1], edges[0]])
+	set_lines.add_child(line)
+
 
 func quick_hull() -> Array[Vector2]:
-	return []
+	var n := set_S.size()
+	if n < 3:
+		return set_S.duplicate()
+
+	var pts := set_S.duplicate()
+	pts.sort_custom(func(a: Vector2, b: Vector2) -> bool:
+		if a.x != b.x:
+			return a.x < b.x
+		return a.y < b.y
+	)
+
+	var cross := func(o: Vector2, a: Vector2, b: Vector2) -> float:
+		return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
+
+	var hull: Array[Vector2] = []
+
+	for p in pts:
+		while hull.size() >= 2 and cross.call(hull[hull.size() - 2], hull[hull.size() - 1], p) <= 0.0:
+			hull.pop_back()
+		hull.append(p)
+
+	var lower_size := hull.size() + 1
+	for i in range(n - 2, -1, -1):
+		var p = pts[i]
+		while hull.size() >= lower_size and cross.call(hull[hull.size() - 2], hull[hull.size() - 1], p) <= 0.0:
+			hull.pop_back()
+		hull.append(p)
+
+	hull.pop_back()
+	return hull

@@ -82,11 +82,9 @@ func update_cards(amount : int) -> void:
 		for i in range (amount*-1):
 			var c : Control = cards.pop_back()
 			c.queue_free()
-			
-			# remove all the points
-			# if there is time, make the connection with the point to remove the point in the plane
 	
 	current_amount_cards += amount
+	print(cards_cont.get_children())
 
 
 func place_cards(sign : int = 0) -> void:
@@ -110,5 +108,4 @@ func place_cards(sign : int = 0) -> void:
 		cards[current_group_cards + i - 1].visible = true
 		i+=1
 		
-	print(cards_cont.get_children())
 	
